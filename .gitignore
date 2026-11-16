@@ -45,3 +45,7 @@ Thumbs.db
 # Misc
 *.pem
 node_modules
+
+# Cloudflare Workers build output
+.open-next/
+.wrangler/

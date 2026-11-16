@@ -1,0 +1,16 @@
+// openport.ehlabs.xyz on Cloudflare Workers (OpenNext). No secrets in this file; the only env value
+// (NEXT_PUBLIC_ALCHEMY_API_KEY) is public and inlined at build time, same as on Vercel.
+// The openport.ehlabs.xyz/* route is added on switch day through the API, so there are no "routes".
+// Rollback = delete that route; traffic falls back to Vercel (project awaken-wallet-analyser, untouched).
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "web-openport",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-11-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
+  "workers_dev": true,
+  "preview_urls": false,
+  "observability": { "enabled": true },
+  "upload_source_maps": false
+}
